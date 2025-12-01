@@ -1,6 +1,13 @@
+import speech_recognition as sr
+import pyttsx3
 import config
 from google import genai
 from google.genai import types
+def speak(text):
+    engine=pyttsx3.init()
+    engine.setProperty("rate",150)
+    engine.say(text)
+    engine.runAndWait()
 client=genai.Client(api_key=config.APIKEY)
 def generate_response(prompt,temperature=0.7):
     try:
@@ -20,11 +27,12 @@ def generate_essay():
     essay_type=input("Enter the type of essay (e.g., argumentative, descriptive, narrative): ")
     lenght=int(input("Enter  the number of words: "))
     prompt=f"Write a {lenght}-word {essay_type} essay on {topic}."
-    print("Generating essay...")
+    speak("Generating essay...")
     essay=generate_response(prompt)
-    print("Here is your essay:")
+    speak("Here is your essay:")
     print("="*50)
     print(essay)
+    speak(essay)
     print("="*50)
 
 if __name__=="__main__":
